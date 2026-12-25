@@ -228,15 +228,17 @@ function setBoost(enabled) {
     ui.boost.classList.add('active'); ui.boostLabel.textContent = 'BOOST ACTIVE';
     ui.boostToast.classList.add('show'); boostToastTimer = .75;
   } else {
-    ui.boost.classList.remove('active'); ui.boostLabel.textContent = 'HOLD TO ACCELERATE';
+    ui.boost.classList.remove('active'); ui.boostLabel.textContent = 'TAP TO BOOST';
   }
 }
 ui.start.addEventListener('click', startDrive);
 ui.end.addEventListener('click', endDrive);
 ui.left.addEventListener('click', () => changeLane(-1));
 ui.right.addEventListener('click', () => changeLane(1));
-ui.boost.addEventListener('pointerdown', (event) => { event.preventDefault(); if (!running) return; ui.boost.setPointerCapture?.(event.pointerId); setBoost(true); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => ui.boost.addEventListener(type, () => setBoost(false)));
+ui.boost.addEventListener('click', () => {
+  if (!running) return;
+  setBoost(true);
+});
 window.addEventListener('keydown', (event) => {
   if (['ArrowLeft', 'ArrowRight', ' ', 'a', 'd', 'A', 'D'].includes(event.key)) event.preventDefault();
   if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') changeLane(-1);
