@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101619">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23101619' stroke='%23d3ef73'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23d3ef73'%3EO%3C/text%3E%3C/svg%3E">
+  <title>OPEN ROAD — Highway Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Open Road home"><span class="brand-mark">O</span><span>OPEN<span class="brand-light">ROAD</span></span></a>
+      <div class="top-center"><span class="live-dot"></span> ENDLESS HIGHWAY <span class="top-divider">/</span> <span id="weather">GOLDEN HOUR</span></div>
+      <div class="sound-control"><span class="sound-icon">♪</span><span class="sound-label">SOUND OFF</span></div>
+    </header>
+
+    <section class="game-area" aria-label="Highway driving game">
+      <canvas id="game" aria-label="Drive the open highway and collect coins"></canvas>
+      <div class="scene-vignette"></div>
+
+      <div class="hud hud-left">
+        <div class="hud-label">DISTANCE</div>
+        <div class="distance-value"><span id="distance">0.0</span><small>KM</small></div>
+        <div class="distance-rule"><span></span></div>
+      </div>
+      <div class="hud hud-right">
+        <div class="coin-counter"><span class="coin-icon">✦</span><span id="coins">00</span><span class="coin-caption">COINS</span></div>
+        <div class="speed-wrap"><span class="hud-label">SPEED</span><div class="speed-value"><span id="speed">088</span><small>KM/H</small></div></div>
+      </div>
+
+      <div class="center-message" id="centerMessage" aria-live="polite"></div>
+      <div class="start-card" id="startCard">
+        <span class="card-kicker"><span class="live-dot"></span> YOUR ROAD. YOUR RULES.</span>
+        <h1>Find your<br><em>open road.</em></h1>
+        <p>Three lanes. No traffic. Just you, the horizon, and a pocketful of coins.</p>
+        <button class="primary-button" id="startButton">START YOUR DRIVE <span>↗</span></button>
+        <div class="start-hint">← → TO STEER <span>·</span> SPACE TO BOOST</div>
+      </div>
+
+      <button class="end-button" id="endButton" type="button" aria-label="End your drive" hidden><span class="end-symbol">×</span> END DRIVE</button>
+      <div class="boost-toast" id="boostToast">NITRO ON <span>+ SPEED</span></div>
+      <div class="road-tip" id="roadTip"><span class="keycap">←</span><span class="keycap">→</span> CHANGE LANES <i></i> <span class="keycap">SPACE</span> BOOST</div>
+
+      <div class="bottom-hud">
+        <div class="route-label"><span class="route-dot"></span><div><strong>ROUTE 01</strong><small>THE COASTAL RUN</small></div></div>
+        <div class="lane-indicator"><button class="steer-button" id="leftButton" aria-label="Steer left">‹</button><span class="lane-word">LANE</span><span class="lane-number" id="laneNumber">02</span><div class="lane-bars"><i></i><i class="active"></i><i></i></div><button class="steer-button" id="rightButton" aria-label="Steer right">›</button></div>
+        <button class="boost-button" id="boostButton" type="button" aria-label="Activate speed boost"><span class="bolt">ϟ</span><span class="boost-copy"><strong>NITRO BOOST</strong><small id="boostLabel">HOLD TO ACCELERATE</small></span><span class="boost-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>DRIVE YOUR OWN PACE</span><span class="footer-center"><span class="footer-dot"></span> NO TRAFFIC. NO PRESSURE.</span><span>V 1.0 <span class="footer-sep">/</span> 2026</span></footer>
+  </main>
+</body>
+</html>
